@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ── Biometic security palette ──────────────────────────────
+     Cool, premium, trustworthy. Light corporate base with a deep
+     indigo primary and a controlled teal "scan" accent.        */
+  --background: oklch(0.985 0.004 250);      /* cool near-white */
+  --foreground: oklch(0.20 0.035 260);       /* midnight navy ink */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.20 0.035 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.20 0.035 260);
+  --primary: oklch(0.40 0.13 264);           /* deep indigo-blue */
+  --primary-foreground: oklch(0.985 0.004 250);
+  --secondary: oklch(0.55 0.10 255);         /* mid blue */
+  --secondary-foreground: oklch(0.985 0.004 250);
+  --muted: oklch(0.955 0.008 250);
+  --muted-foreground: oklch(0.48 0.03 258);
+  --accent: oklch(0.72 0.13 205);            /* teal / scan cyan */
+  --accent-foreground: oklch(0.18 0.04 260);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0.004 250);
+  --border: oklch(0.91 0.01 255);
+  --input: oklch(0.93 0.008 255);
+  --ring: oklch(0.40 0.13 264);
+  --chart-1: oklch(0.40 0.13 264);
+  --chart-2: oklch(0.55 0.10 255);
+  --chart-3: oklch(0.72 0.13 205);
+  --chart-4: oklch(0.65 0.09 230);
+  --chart-5: oklch(0.80 0.06 250);
+  --radius: 1rem;
+  --sidebar: oklch(0.985 0.004 250);
+  --sidebar-foreground: oklch(0.20 0.035 260);
+  --sidebar-primary: oklch(0.40 0.13 264);
+  --sidebar-primary-foreground: oklch(0.985 0.004 250);
+  --sidebar-accent: oklch(0.955 0.008 250);
+  --sidebar-accent-foreground: oklch(0.20 0.035 260);
+  --sidebar-border: oklch(0.91 0.01 255);
+  --sidebar-ring: oklch(0.40 0.13 264);
+}
+
+.dark {
+  --background: oklch(0.16 0.03 262);
+  --foreground: oklch(0.97 0.005 250);
+  --card: oklch(0.20 0.035 262);
+  --card-foreground: oklch(0.97 0.005 250);
+  --popover: oklch(0.20 0.035 262);
+  --popover-foreground: oklch(0.97 0.005 250);
+  --primary: oklch(0.68 0.13 250);
+  --primary-foreground: oklch(0.16 0.03 262);
+  --secondary: oklch(0.50 0.10 255);
+  --secondary-foreground: oklch(0.97 0.005 250);
+  --muted: oklch(0.26 0.03 262);
+  --muted-foreground: oklch(0.70 0.02 250);
+  --accent: oklch(0.72 0.13 205);
+  --accent-foreground: oklch(0.16 0.03 262);
+  --destructive: oklch(0.50 0.18 27);
+  --destructive-foreground: oklch(0.97 0.005 250);
+  --border: oklch(0.30 0.03 262);
+  --input: oklch(0.30 0.03 262);
+  --ring: oklch(0.68 0.13 250);
+  --chart-1: oklch(0.68 0.13 250);
+  --chart-2: oklch(0.55 0.10 255);
+  --chart-3: oklch(0.72 0.13 205);
+  --chart-4: oklch(0.60 0.09 230);
+  --chart-5: oklch(0.45 0.10 255);
+  --sidebar: oklch(0.20 0.035 262);
+  --sidebar-foreground: oklch(0.97 0.005 250);
+  --sidebar-primary: oklch(0.68 0.13 250);
+  --sidebar-primary-foreground: oklch(0.16 0.03 262);
+  --sidebar-accent: oklch(0.26 0.03 262);
+  --sidebar-accent-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(0.30 0.03 262);
+  --sidebar-ring: oklch(0.68 0.13 250);
+}
+
+@theme inline {
+  --font-sans: "Vazirmatn", "Vazirmatn Fallback", system-ui, sans-serif;
+  --font-serif: "Vazirmatn", "Vazirmatn Fallback", system-ui, sans-serif;
+  --font-mono: "Vazirmatn", ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Persian typography: comfortable line-height, no Latin tracking */
+    line-height: 1.85;
+    letter-spacing: 0;
+    font-feature-settings: "ss01";
+  }
+  /* Persian numerals render correctly via Vazirmatn; keep headings tight */
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.8s ease-out forwards; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-600 { animation-delay: 600ms; }
+
+@keyframes zoom-in {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}
+.animate-zoom-in { animation: zoom-in 1.2s ease-out forwards; }
+
+/* Signature: biometric scan line sweeping vertically */
+@keyframes scan-sweep {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(1100%); opacity: 0; }
+}
+.animate-scan {
+  animation: scan-sweep 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Hide scrollbar for carousels */
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
